@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>SteadyVoice &mdash; Audio Samples</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      margin: 0;
+      padding: 40px 20px;
+      color: #222;
+    }
+
+    .container {
+      max-width: 1500px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 40px 48px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-top: 0;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .subtitle {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .legend {
+      background: #f5f7fa;
+      border-left: 4px solid #4a7adb;
+      border-radius: 0 4px 4px 0;
+      padding: 14px 18px;
+      margin-bottom: 32px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .legend p {
+      margin: 4px 0;
+    }
+
+    .legend strong {
+      display: inline-block;
+      min-width: 90px;
+      color: #333;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    thead th {
+      background: #4a7adb;
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 15px;
+      letter-spacing: .03em;
+    }
+
+    tbody tr:nth-child(odd) {
+      background: #fff;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f5f7fa;
+    }
+
+    tbody tr:hover {
+      background: #eef2fb;
+    }
+
+    td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #e4e4e4;
+      text-align: center;
+    }
+
+    audio {
+      width: 100%;
+      max-width: 250px;
+      min-width: 170px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .text {
+      background: #f9f9f9;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      padding: 16px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      font-family: 'Courier New', monospace;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    h2 {
+      font-size: 17px;
+      margin-top: 40px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #4a7adb;
+    }
+
+    .note {
+      color: #555;
+      font-size: 13.5px;
+      line-height: 1.6;
+      margin: 0 0 16px;
+    }
+
+    thead th.seg {
+      background: #3a63b8;
+      font-size: 13px;
+      font-weight: normal;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+    }
+
+    thead th.ref {
+      background: #37474f;
+    }
+
+    td.ref,
+    th.ref {
+      border-right: 2px solid #cfd8dc;
+    }
+
+    td.mid,
+    th.mid {
+      border-right: 2px solid #cfd8dc;
+    }
+
+    .full-note {
+      margin: 22px 0 8px;
+      font-weight: bold;
+    }
+
+    .idx {
+      color: #888;
+      font-size: 12px;
+      width: 28px;
+      padding: 10px 6px;
+    }
+
+    details.extra {
+      margin-top: 40px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 12px 18px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    details.extra summary {
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    details.extra h3 {
+      font-size: 15px;
+      margin: 20px 0 4px;
+      color: #3a63b8;
+    }
+
+    details.extra p {
+      margin: 4px 0 10px;
+    }
+
+    details.extra blockquote {
+      margin: 8px 0 10px;
+      padding: 8px 14px;
+      border-left: 3px solid #4a7adb;
+      background: #f5f7fa;
+      font-style: italic;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>SteadyVoice: Closed-Loop Activation Steering for Mitigating Speaker Drift in Autoregressive Speech Synthesis</h1>
+    <p class="subtitle">Audio samples comparing the unmodified backbone (baseline) with the integration with
+      SteadyVoice.</p>
+
+    <div class="legend">
+      <p><strong>Reference:</strong> The prompt audio &mdash; the target voice the model is should to clone.</p>
+      <p><strong>Baseline:</strong> The unmodified backbone generation.</p>
+      <p><strong>SteadyVoice:</strong> The same backbone, same prompt and text, integrated with SteadyVoice.</p>
+    </div>
+
+    <p class="note">
+      Since the generated utterances are long, we take one segment from the <em>start</em> of the passage and one
+      segment from the <em>end</em>, and present them side by side. Speaker drift accumulates over time, so the
+      start segments usually sound close to the reference for both systems, while the end segments are where the
+      baseline voice has typically wandered away from the reference and where the effect of SteadyVoice is
+      clearest. For each backbone, we also include one full-length sample.
+    </p>
+
+    <h2>VibeVoice-1.5B</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="idx" rowspan="2"></th>
+          <th class="ref" rowspan="2">Reference</th>
+          <th class="seg mid" colspan="2">Segment from start</th>
+          <th class="seg" colspan="2">Segment from end</th>
+        </tr>
+        <tr>
+          <th>Baseline</th>
+          <th class="mid">+SteadyVoice</th>
+          <th>Baseline</th>
+          <th>+SteadyVoice</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="idx">1</td>
+          <td class="ref"><audio controls><source src="wavs/vibevoice/ref/ears_p064_freeform_speech_05.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/vv_beg/ears_p064_freeform_speech_05.wav" type="audio/wav"></audio></td>
+          <td class="mid"><audio controls><source src="wavs/vibevoice/steadyvoice_beg/ears_p064_freeform_speech_05.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/vv_end/ears_p064_freeform_speech_05.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/steadyvoice_end/ears_p064_freeform_speech_05.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+          <td class="idx">2</td>
+          <td class="ref"><audio controls><source src="wavs/vibevoice/ref/ears_p027_freeform_speech_01.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/vv_beg/ears_p027_freeform_speech_01.wav" type="audio/wav"></audio></td>
+          <td class="mid"><audio controls><source src="wavs/vibevoice/steadyvoice_beg/ears_p027_freeform_speech_01.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/vv_end/ears_p027_freeform_speech_01.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/steadyvoice_end/ears_p027_freeform_speech_01.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+          <td class="idx">3</td>
+          <td class="ref"><audio controls><source src="wavs/vibevoice/ref/ears_p043_freeform_speech_03.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/vv_beg/ears_p043_freeform_speech_03.wav" type="audio/wav"></audio></td>
+          <td class="mid"><audio controls><source src="wavs/vibevoice/steadyvoice_beg/ears_p043_freeform_speech_03.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/vv_end/ears_p043_freeform_speech_03.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/steadyvoice_end/ears_p043_freeform_speech_03.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+          <td class="idx">4</td>
+          <td class="ref"><audio controls><source src="wavs/vibevoice/ref/ears_p023_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/vv_beg/ears_p023_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td class="mid"><audio controls><source src="wavs/vibevoice/steadyvoice_beg/ears_p023_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/vv_end/ears_p023_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/steadyvoice_end/ears_p023_freeform_speech_04.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+          <td class="idx">5</td>
+          <td class="ref"><audio controls><source src="wavs/vibevoice/ref/ears_p099_freeform_speech_05.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/vv_beg/ears_p099_freeform_speech_05.wav" type="audio/wav"></audio></td>
+          <td class="mid"><audio controls><source src="wavs/vibevoice/steadyvoice_beg/ears_p099_freeform_speech_05.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/vv_end/ears_p099_freeform_speech_05.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/vibevoice/steadyvoice_end/ears_p099_freeform_speech_05.wav" type="audio/wav"></audio></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="note full-note">Full length:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="idx"></th>
+          <th class="ref">Reference</th>
+          <th class="mid">Baseline</th>
+          <th>+SteadyVoice</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="idx">6</td>
+          <td class="ref"><audio controls><source src="wavs/full/vibevoice/ref/ears_p012_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td class="mid"><audio controls><source src="wavs/full/vibevoice/vv/ears_p012_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/full/vibevoice/steadyvoice/ears_p012_freeform_speech_04.wav" type="audio/wav"></audio></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>TADA-1B (RS)</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="idx" rowspan="2"></th>
+          <th class="ref" rowspan="2">Reference</th>
+          <th class="seg mid" colspan="2">Segment from start</th>
+          <th class="seg" colspan="2">Segment from end</th>
+        </tr>
+        <tr>
+          <th>Baseline</th>
+          <th class="mid">+SteadyVoice</th>
+          <th>Baseline</th>
+          <th>+SteadyVoice</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="idx">1</td>
+          <td class="ref"><audio controls><source src="wavs/tada/ref/ears_p004_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/tada_beg/ears_p004_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td class="mid"><audio controls><source src="wavs/tada/steadyvoice_beg/ears_p004_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/tada_end/ears_p004_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/steadyvoice_end/ears_p004_freeform_speech_04.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+          <td class="idx">2</td>
+          <td class="ref"><audio controls><source src="wavs/tada/ref/ears_p012_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/tada_beg/ears_p012_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td class="mid"><audio controls><source src="wavs/tada/steadyvoice_beg/ears_p012_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/tada_end/ears_p012_freeform_speech_04.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/steadyvoice_end/ears_p012_freeform_speech_04.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+          <td class="idx">3</td>
+          <td class="ref"><audio controls><source src="wavs/tada/ref/ears_p035_freeform_speech_06.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/tada_beg/ears_p035_freeform_speech_06.wav" type="audio/wav"></audio></td>
+          <td class="mid"><audio controls><source src="wavs/tada/steadyvoice_beg/ears_p035_freeform_speech_06.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/tada_end/ears_p035_freeform_speech_06.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/steadyvoice_end/ears_p035_freeform_speech_06.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+          <td class="idx">4</td>
+          <td class="ref"><audio controls><source src="wavs/tada/ref/ears_p048_freeform_speech_06.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/tada_beg/ears_p048_freeform_speech_06.wav" type="audio/wav"></audio></td>
+          <td class="mid"><audio controls><source src="wavs/tada/steadyvoice_beg/ears_p048_freeform_speech_06.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/tada_end/ears_p048_freeform_speech_06.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/steadyvoice_end/ears_p048_freeform_speech_06.wav" type="audio/wav"></audio></td>
+        </tr>
+        <tr>
+          <td class="idx">5</td>
+          <td class="ref"><audio controls><source src="wavs/tada/ref/ears_p053_freeform_speech_06.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/tada_beg/ears_p053_freeform_speech_06.wav" type="audio/wav"></audio></td>
+          <td class="mid"><audio controls><source src="wavs/tada/steadyvoice_beg/ears_p053_freeform_speech_06.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/tada_end/ears_p053_freeform_speech_06.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/tada/steadyvoice_end/ears_p053_freeform_speech_06.wav" type="audio/wav"></audio></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="note full-note">Full length:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="idx"></th>
+          <th class="ref">Reference</th>
+          <th class="mid">Baseline</th>
+          <th>+SteadyVoice</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="idx">6</td>
+          <td class="ref"><audio controls><source src="wavs/full/tada/ref/ears_p008_freeform_speech_01.wav" type="audio/wav"></audio></td>
+          <td class="mid"><audio controls><source src="wavs/full/tada/tada/ears_p008_freeform_speech_01.wav" type="audio/wav"></audio></td>
+          <td><audio controls><source src="wavs/full/tada/steadyvoice/ears_p008_freeform_speech_01.wav" type="audio/wav"></audio></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="extra">
+      <summary>Additional implementation and evaluation details</summary>
+
+      <h3>Readout training</h3>
+      <p>Both the linear and the MLP variants of the identity readout are trained for 12 epochs on a
+        1&nbsp;&minus;&nbsp;cos objective with AdamW (&beta;<sub>1</sub>&nbsp;=&nbsp;0.9,
+        &beta;<sub>2</sub>&nbsp;=&nbsp;0.999), a learning rate of 10<sup>&minus;3</sup>, and weight decay
+        10<sup>&minus;2</sup>.</p>
+
+      <h3>Data</h3>
+      <p>The target texts for EARS were obtained by transcribing the samples with Parakeet-TDT-0.6b-v2.</p>
+
+      <h3>Inference schedule</h3>
+      <p>Two schedule parameters control when the edit is applied. During the first <code>n_warmup</code> steps
+        the EMA is updated but no edit is applied. The edit is then ramped in linearly over <code>n_ramp</code>
+        steps to avoid an abrupt onset. We use <code>n_warmup</code>&nbsp;=&nbsp;4, <code>n_ramp</code>&nbsp;=&nbsp;5
+        for VibeVoice and <code>n_warmup</code>&nbsp;=&nbsp;3, <code>n_ramp</code>&nbsp;=&nbsp;5 for TADA.</p>
+
+      <h3>Listening test</h3>
+      <p>Each test unit consisted of the reference sample followed by two test samples, A and B: the baseline and
+        the SteadyVoice output, in randomized order. Listeners were given the following instruction:</p>
+      <blockquote>Listen to the reference sample and then to the test samples A and B. Focus on the identity of the
+        person speaking. Ignore differences in recording quality, intonation and speaking style. Which sample, A or
+        B, sounds like it is spoken by the same person as the reference?</blockquote>
+      <p>The answer options were:<em>A is much closer</em>, <em>A is somewhat closer</em>,
+        <em>A and B are equal</em>, <em>B is somewhat closer</em>, <em>B is much closer</em>.</p>
+    </details>
+
+  </div>
+</body>
+
+</html>
